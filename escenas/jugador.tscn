@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg1pl62j2d5u"]
+
+[ext_resource type="Script" uid="uid://dpoce3pbesq7s" path="res://escenas/jugador.gd" id="1_tml57"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fukli"]
+size = Vector2(80, 80)
+
+[node name="jugador" type="CharacterBody2D"]
+script = ExtResource("1_tml57")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+unique_name_in_owner = true
+offset_right = 60.0
+offset_bottom = 60.0
+color = Color(0.85056, 0, 0.183548, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 29)
+shape = SubResource("RectangleShape2D_fukli")
+
+[node name="money" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 45.0
+offset_bottom = 42.0
+text = "$: 0"

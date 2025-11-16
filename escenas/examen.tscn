@@ -1,0 +1,142 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1nvdw7svjqha"]
+
+[ext_resource type="Script" uid="uid://bpejo0ko1i7b" path="res://escenas/examen.gd" id="1_w5rog"]
+[ext_resource type="Texture2D" uid="uid://k53c2oqd127h" path="res://axes/image-removebg-preview (2).png" id="2_n8wrc"]
+[ext_resource type="FontFile" uid="uid://cvea6v0tf8hj3" path="res://letras/AtariClassicSmooth-XzW2.ttf" id="2_tfu6s"]
+[ext_resource type="Texture2D" uid="uid://dhyxthrq41l3y" path="res://axes/image-removebg-preview.png" id="2_wr5vv"]
+
+[node name="examen" type="Node2D"]
+script = ExtResource("1_w5rog")
+
+[node name="fondo_!" type="Sprite2D" parent="."]
+position = Vector2(540.5, 328.5)
+scale = Vector2(1.76961, 1.59559)
+texture = ExtResource("2_n8wrc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 1083.0
+offset_bottom = 656.0
+color = Color(0.708516, 0.921852, 1, 1)
+
+[node name="fondo_2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(546, 204)
+scale = Vector2(1.87, 1.39611)
+texture = ExtResource("2_wr5vv")
+
+[node name="ColorRect3" type="ColorRect" parent="."]
+offset_left = 496.0
+offset_top = 179.0
+offset_right = 597.0
+offset_bottom = 281.0
+color = Color(0, 0.158179, 0.368039, 1)
+
+[node name="TimeLabel" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+offset_left = 478.0
+offset_top = 42.0
+offset_right = 625.0
+offset_bottom = 65.0
+text = "Tiempo: 0h 0m 0s"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = 453.0
+offset_top = 179.0
+offset_right = 639.0
+offset_bottom = 232.0
+
+[node name="dinero_inicial" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+offset_left = 491.0
+offset_top = 197.0
+offset_right = 520.0
+offset_bottom = 218.0
+theme_override_fonts/font = ExtResource("2_tfu6s")
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="client_spawm" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-7, 402)
+
+[node name="cash_position" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(524, 406)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 175.0
+offset_top = 83.0
+offset_right = 392.0
+offset_bottom = 216.0
+
+[node name="cantidad_jugadores" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "C. Jugadores Permitidos: 0/0"
+
+[node name="balance_final" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "<<Balance Final>>"
+
+[node name="ganancia" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "Ganancias: $0"
+
+[node name="perdida" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "Pérdidas: $0"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+offset_left = 715.0
+offset_top = 82.0
+offset_right = 891.0
+offset_bottom = 156.0
+
+[node name="opción" type="Label" parent="VBoxContainer2"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "El jugador eligió: 0"
+
+[node name="resultado_opcion" type="Label" parent="VBoxContainer2"]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "El resultado es: 0"
+
+[node name="exit" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 480.0
+offset_top = 328.0
+offset_right = 632.0
+offset_bottom = 351.0
+text = "                 -"
+
+[node name="mensaje_fin" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 1)
+offset_left = 411.0
+offset_top = 477.0
+offset_right = 628.0
+offset_bottom = 522.0
+
+[node name="Button" type="Button" parent="."]
+offset_left = 699.0
+offset_top = 330.0
+offset_right = 822.0
+offset_bottom = 361.0
+text = "Volver a Iniciar"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
